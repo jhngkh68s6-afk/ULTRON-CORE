@@ -24,16 +24,49 @@ def test_reports_missing_capability():
     }
 
 
-def test_dispatcher_gap_detector_integration_preserves_skill_and_safe_request():
-    request = {"text": "XIV", "api_key": "do-not-store", "note": "contact me at a@example.com"}
+def test_dispatcher_gap_detector_integration_keeps_only_allowlisted_text():
+    request = {
+        "text": "XIV",
+        "password": "hidden-password",
+        "clave": "hidden-clave",
+        "pwd": "hidden-pwd",
+        "correo": "person@example.com",
+        "telefono": "+34123456789",
+        "arbitrary_metadata": "must-not-be-kept",
+    }
     dispatch_result = Dispatcher(SkillRegistry()).dispatch("roman_to_int", request)
 
     gap = detect_capability_gap(dispatch_result, request)
 
     assert gap is not None
     assert gap.capability == "roman_to_int"
-    assert gap.evidence["skill"] == "roman_to_int"
-    assert gap.evidence["original_request"]["text"] == "XIV"
-    assert "api_key" not in gap.evidence["original_request"]
-    assert "[redacted-email]" in gap.evidence["original_request"]["note"]
-    assert "do-not-store" not in str(gap.evidence)
+    assert gap.evidence["original_request"] == {"text": "XIV"}
+
+
+def test_redacts_common_token_shapes_inside_allowlisted_text():
+    request = {
+        "text": (
+            "ghp_abcdefghijklmnopqrstuvwxyz123456 "
+            "github_pat_abcdefghijklmnopqrstuvwxyz123456 "
+            "Bearer abcdefghijklmnopqrstuvwxyz"
+        )
+    }
+    gap = detect_capability_gap(
+        {"status": "capability_missing", "skill": "roman_to_int"},
+        request,
+    )
+    safe_text = gap.evidence["original_request"]["text"]
+
+    assert "ghp_abcdefghijklmnopqrstuvwxyz123456" not in safe_text
+    assert "github_pat_abcdefghijklmnopqrstuvwxyz123456" not in safe_text
+    assert "Bearer abcdefghijklmnopqrstuvwxyz" not in safe_text
+    assert safe_text.count("[redacted-token]") == 2
+    assert "Bearer [redacted]" in safe_text
+
+
+def test_non_string_text_is_not_preserved():
+    gap = detect_capability_gap(
+        {"status": "capability_missing", "skill": "roman_to_int"},
+        {"text": 123, "password": "hidden"},
+    )
+    assert gap.evidence["original_request"] == {}
