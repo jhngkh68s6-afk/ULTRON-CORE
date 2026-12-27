@@ -105,6 +105,6 @@ class NemotronAdapter:
             raise NemotronRequestError("NVIDIA returned an empty candidate.")
 
         candidate = content.strip()
-        candidate = re.sub(r"^\`\`\`(?:python)?\\s*\\n", "", candidate)
-        candidate = re.sub(r"\\n\`\`\`$", "", candidate)
+        candidate = re.sub(r"^\x60{3}(?:python)?\s*\n", "", candidate)
+        candidate = re.sub(r"\n\x60{3}$", "", candidate)
         return candidate.strip()
