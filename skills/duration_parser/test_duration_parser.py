@@ -18,3 +18,11 @@ def test_rejects_unsupported_phrase():
 
 def test_rejects_missing_text():
     assert run({}) == {"ok": False, "error": "text_required"}
+
+
+def test_rejects_extremely_large_integer_without_raising():
+    huge_number = "9" * 10_000
+    assert run({"text": f"{huge_number} segundos"}) == {
+        "ok": False,
+        "error": "unsupported_duration",
+    }
