@@ -9,6 +9,11 @@
 ## Roman numeral task boundary
 The generation prompt names only `skills/roman_to_int/skill.py` and includes the requested 1..3999 canonical uppercase contract. This repository change does **not** contain that skill implementation. Nemotron must generate it in the later isolated candidate workflow.
 
+## Request and response limits
+- Accepts only `CapabilityGap` objects. Requires an HTTPS base URL and never follows redirects.
+- Rejects responses over 1,000,000 bytes and `finish_reason="length"`.
+- A custom `NVIDIA_BASE_URL` receives the API key: set it only to a trusted host.
+
 ## Configuration
 - Required: `NVIDIA_API_KEY`
 - Optional: `NVIDIA_MODEL` (default `nvidia/nemotron-3-nano-30b-a3b`)
