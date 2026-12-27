@@ -1,0 +1,10 @@
+[project]
+name = "ultron-core"
+version = "0.1.0"
+description = "Hybrid Independent assistant core and measurable evolution workflow"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "skills"]
+python_files = ["test_*.py"]
+addopts = "-q"
