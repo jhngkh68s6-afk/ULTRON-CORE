@@ -19,6 +19,12 @@ def run(payload: dict[str, Any]) -> dict[str, Any]:
     if not match:
         return {"ok": False, "error": "unsupported_duration"}
 
-    amount = int(match.group(1))
+    try:
+        amount = int(match.group(1))
+    except ValueError:
+        # Python limits decimal-string conversion length; malformed/huge values
+        # are ordinary unsupported input, not an exception for callers.
+        return {"ok": False, "error": "unsupported_duration"}
+
     unit = match.group(2)
     return {"ok": True, "seconds": amount * _UNITS[unit]}
