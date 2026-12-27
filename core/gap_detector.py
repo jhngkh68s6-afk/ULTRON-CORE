@@ -1,40 +1,36 @@
-"""Turn dispatcher misses into explicit, reviewable capability gaps."""
+"""Turn dispatcher misses into explicit, reviewable capability gaps.
+
+Request evidence is intentionally allowlisted for the Roman-numeral demo.
+Text redaction catches common patterns but cannot guarantee detection of every
+secret embedded in arbitrary free text.
+"""
 from dataclasses import dataclass
 import re
 from typing import Any, Mapping
 
 
-_SENSITIVE_KEY = re.compile(
-    r"(password|passwd|secret|token|api[_-]?key|authorization|credential|"
-    r"cookie|session|email|phone|address|private[_-]?key)",
-    re.IGNORECASE,
-)
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")
 _BEARER = re.compile(r"(?i)\bBearer\s+\S+")
-_LONG_SECRET = re.compile(r"\b(?:sk|ghp|github_pat|nvapi)-[A-Za-z0-9_-]{8,}\b")
+_TOKEN_LIKE = re.compile(
+    r"\b(?:ghp|github_pat|sk|nvapi)[_-][A-Za-z0-9_-]{8,}\b",
+    re.IGNORECASE,
+)
 
 
-def _safe_value(value: Any, depth: int = 0) -> Any:
-    """Keep useful request context while excluding common sensitive fields."""
-    if depth > 4:
-        return "[truncated]"
-    if value is None or isinstance(value, (bool, int, float)):
-        return value
-    if isinstance(value, str):
-        safe = _EMAIL.sub("[redacted-email]", value)
-        safe = _BEARER.sub("Bearer [redacted]", safe)
-        safe = _LONG_SECRET.sub("[redacted-secret]", safe)
-        return safe[:256]
-    if isinstance(value, Mapping):
-        safe_items: dict[str, Any] = {}
-        for key, item in value.items():
-            if not isinstance(key, str) or _SENSITIVE_KEY.search(key):
-                continue
-            safe_items[key[:80]] = _safe_value(item, depth + 1)
-        return safe_items
-    if isinstance(value, (list, tuple)):
-        return [_safe_value(item, depth + 1) for item in value[:20]]
-    return "[unsupported]"
+def _sanitize_text(value: str) -> str:
+    """Redact common recognizable patterns; this is not secret detection."""
+    safe = _EMAIL.sub("[redacted-email]", value)
+    safe = _BEARER.sub("Bearer [redacted]", safe)
+    safe = _TOKEN_LIKE.sub("[redacted-token]", safe)
+    return safe[:256]
+
+
+def _safe_request(original_request: Mapping[str, Any]) -> dict[str, str]:
+    """For this demo, retain only the string-valued 'text' input field."""
+    text = original_request.get("text")
+    if not isinstance(text, str):
+        return {}
+    return {"text": _sanitize_text(text)}
 
 
 @dataclass(frozen=True)
@@ -55,7 +51,7 @@ def detect_capability_gap(
     dispatch_result: Mapping[str, Any],
     original_request: Mapping[str, Any] | None = None,
 ) -> CapabilityGap | None:
-    """Detect a dispatcher miss, preserving a sanitized copy of its request."""
+    """Detect a dispatcher miss, preserving only allowlisted request evidence."""
     if dispatch_result.get("status") != "capability_missing":
         return None
 
@@ -71,7 +67,7 @@ def detect_capability_gap(
         "skill": capability,
     }
     if original_request is not None:
-        evidence["original_request"] = _safe_value(original_request)
+        evidence["original_request"] = _safe_request(original_request)
 
     return CapabilityGap(
         capability=capability,
