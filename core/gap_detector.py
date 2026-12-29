@@ -9,6 +9,14 @@ import re
 from typing import Any, Mapping
 
 
+GAP_REASON = "No approved skill is registered for this capability."
+_CAPABILITY = re.compile(r"[a-z][a-z0-9_]{0,63}")
+
+
+def is_valid_capability(name: object) -> bool:
+    return type(name) is str and _CAPABILITY.fullmatch(name) is not None
+
+
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")
 _BEARER = re.compile(r"(?i)\bBearer\s+\S+")
 _TOKEN_LIKE = re.compile(
@@ -59,7 +67,7 @@ def detect_capability_gap(
     capability = dispatch_result.get("skill")
     if not isinstance(capability, str) or not capability.strip():
         capability = dispatch_result.get("capability")
-    if not isinstance(capability, str) or not capability.strip():
+    if not is_valid_capability(capability):
         capability = "unspecified"
 
     evidence: dict[str, Any] = {
@@ -71,6 +79,6 @@ def detect_capability_gap(
 
     return CapabilityGap(
         capability=capability,
-        reason="No approved skill is registered for this capability.",
+        reason=GAP_REASON,
         evidence=evidence,
     )

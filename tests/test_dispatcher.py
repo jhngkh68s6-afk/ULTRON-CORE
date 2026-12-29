@@ -70,3 +70,19 @@ def test_non_string_text_is_not_preserved():
         {"text": 123, "password": "hidden"},
     )
     assert gap.evidence["original_request"] == {}
+
+
+def test_redacts_nvapi_token_and_email_inside_allowlisted_text():
+    request = {
+        "text": "contact person@example.com; token nvapi-abcdefghijklmnopqrstuvwxyz123456"
+    }
+    gap = detect_capability_gap(
+        {"status": "capability_missing", "skill": "roman_to_int"},
+        request,
+    )
+    safe_text = gap.evidence["original_request"]["text"]
+
+    assert "person@example.com" not in safe_text
+    assert "nvapi-abcdefghijklmnopqrstuvwxyz123456" not in safe_text
+    assert "[redacted-email]" in safe_text
+    assert "[redacted-token]" in safe_text
