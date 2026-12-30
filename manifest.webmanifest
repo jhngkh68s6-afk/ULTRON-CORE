@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "ULTRON CORE",
+  "short_name": "ULTRON",
+  "description": "Interfaz móvil de ULTRON V2",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f18",
+  "theme_color": "#101522",
+  "orientation": "portrait"
+}
