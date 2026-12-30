@@ -3,6 +3,7 @@
 import { createMessage, createOfflineReply, normalizeMessage } from "./core.js";
 import { loadConversation, saveConversation, clearConversation, exportConversation } from "./memory.js";
 import { UnavailableProvider, validateProvider } from "./providers.js";
+import { createProposal, loadProposals, saveProposals, exportProposals } from "./evolution.js";
 
 const provider = new UnavailableProvider();
 const messagesElement = document.querySelector("#messages");
@@ -12,6 +13,10 @@ const notice = document.querySelector("#app-notice");
 const state = document.querySelector("#connection-state");
 const exportButton = document.querySelector("#export-button");
 const clearButton = document.querySelector("#clear-button");
+const proposalForm = document.querySelector("#proposal-form");
+const proposalList = document.querySelector("#proposal-list");
+const exportProposalsButton = document.querySelector("#export-proposals");
+let proposals = loadProposals();
 
 let messages = loadConversation();
 
@@ -39,6 +44,62 @@ function renderAll() {
   }
   messagesElement.scrollTop = messagesElement.scrollHeight;
 }
+
+function renderProposals() {
+  proposalList.replaceChildren();
+  if (proposals.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "Todavía no hay propuestas registradas.";
+    proposalList.append(empty);
+    return;
+  }
+  proposals.slice().reverse().forEach((proposal) => {
+    const card = document.createElement("article");
+    card.className = "proposal-item";
+    const heading = document.createElement("strong");
+    heading.textContent = proposal.title;
+    const description = document.createElement("p");
+    description.textContent = proposal.description;
+    const meta = document.createElement("small");
+    meta.textContent = `Riesgo: ${proposal.risk === "low" ? "bajo" : proposal.risk === "high" ? "alto" : "medio"} · Pendiente de revisión · No ejecutable`;
+    card.append(heading, description, meta);
+    proposalList.append(card);
+  });
+}
+
+proposalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    const proposal = createProposal({
+      title: document.querySelector("#proposal-title").value,
+      description: document.querySelector("#proposal-description").value,
+      benefit: document.querySelector("#proposal-benefit").value,
+      risk: document.querySelector("#proposal-risk").value
+    });
+    proposals.push(proposal);
+    if (proposals.length > 100) proposals = proposals.slice(-100);
+    if (!saveProposals(proposals)) throw new Error("No se pudo guardar la propuesta en este dispositivo.");
+    proposalForm.reset();
+    renderProposals();
+    notice.textContent = "Propuesta guardada como pendiente. No se ha ejecutado ni aplicado ningún cambio.";
+  } catch (error) {
+    notice.textContent = error.message || "No se pudo guardar la propuesta.";
+  }
+});
+
+exportProposalsButton.addEventListener("click", () => {
+  const blob = new Blob([exportProposals(proposals)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ultron-propuestas.json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  notice.textContent = "Se ha preparado la exportación de las propuestas.";
+});
 
 function persist() {
   const saved = saveConversation(messages);
