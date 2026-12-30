@@ -55,6 +55,24 @@
       <p id="app-notice" class="notice" role="status">Modo básico: las respuestas no proceden de un modelo de IA.</p>
     </section>
 
+    <section class="evolution-card" aria-labelledby="evolution-title">
+      <div class="section-heading"><div><span class="eyebrow">EVOLUCIÓN SUPERVISADA</span><h2 id="evolution-title">Registro de propuestas</h2></div><span class="tag">SIN EJECUCIÓN</span></div>
+      <p class="card-note">Puedes registrar ideas de mejora. ULTRON no genera ni aplica código en este modo; cada propuesta queda pendiente de revisión humana.</p>
+      <form id="proposal-form" class="proposal-form">
+        <label for="proposal-title">Título</label>
+        <input id="proposal-title" maxlength="120" placeholder="Ej. Mejorar la memoria" required>
+        <label for="proposal-description">Qué habría que cambiar</label>
+        <textarea id="proposal-description" maxlength="3000" rows="3" placeholder="Describe la mejora..." required></textarea>
+        <label for="proposal-benefit">Beneficio esperado (opcional)</label>
+        <input id="proposal-benefit" maxlength="500" placeholder="Ej. Facilitar la búsqueda">
+        <label for="proposal-risk">Riesgo estimado</label>
+        <select id="proposal-risk"><option value="low">Bajo</option><option value="medium" selected>Medio</option><option value="high">Alto</option></select>
+        <button type="submit">Guardar propuesta</button>
+      </form>
+      <div id="proposal-list" class="proposal-list" aria-live="polite"></div>
+      <button id="export-proposals" class="secondary" type="button">Exportar propuestas</button>
+    </section>
+
     <section class="modules" aria-labelledby="modules-title">
       <div class="section-heading"><div><span class="eyebrow">ARQUITECTURA</span><h2 id="modules-title">Módulos previstos</h2></div></div>
       <article class="module"><span class="module-icon">01</span><div><h3>Núcleo de razonamiento</h3><p>Orquestación determinista implementada; razonamiento avanzado pendiente.</p></div><span class="tag">PARCIAL</span></article>
