@@ -8,8 +8,10 @@ function resolveStorage(storage) {
 }
 const MAX_MESSAGES = 200;
 
-export function loadConversation(storage = globalThis.localStorage) {
+export function loadConversation(storage) {
   try {
+    storage = resolveStorage(storage);
+    if (!storage) return [];
     const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const value = JSON.parse(raw);
@@ -23,8 +25,10 @@ export function loadConversation(storage = globalThis.localStorage) {
   }
 }
 
-export function saveConversation(messages, storage = globalThis.localStorage) {
+export function saveConversation(messages, storage) {
   if (!Array.isArray(messages)) throw new TypeError("El historial debe ser una lista.");
+  storage = resolveStorage(storage);
+  if (!storage) return false;
   const safe = messages.filter((item) =>
     item && ["user", "assistant"].includes(item.role) &&
     typeof item.content === "string" && typeof item.timestamp === "number"
@@ -37,8 +41,8 @@ export function saveConversation(messages, storage = globalThis.localStorage) {
   }
 }
 
-export function clearConversation(storage = globalThis.localStorage) {
-  try { storage.removeItem(STORAGE_KEY); return true; }
+export function clearConversation(storage) {
+  try { storage = resolveStorage(storage); if (!storage) return false; storage.removeItem(STORAGE_KEY); return true; }
   catch { return false; }
 }
 
