@@ -39,6 +39,7 @@ ULTRON is a personal assistant project with a mobile-first PWA, a replaceable mo
 - [Roadmap](docs/ROADMAP.md)
 - [Safety and evolution policy](docs/SAFETY.md)
 - [Current status and verification](docs/STATUS.md)
+- [Independent AI audit prompt](docs/AUDIT_PROMPT.md)
 
 Run checks with Node.js 20 or newer:
 
