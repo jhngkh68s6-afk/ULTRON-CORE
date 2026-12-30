@@ -5,17 +5,16 @@
 - [x] Record €0, mobile-only development, and safety constraints.
 - [x] Create the first responsive PWA shell.
 - [x] Add install metadata and offline app-shell caching.
-- [ ] Verify the static app on iPhone Safari.
+- [ ] Verify the static app on iPhone Safari and confirm Pages deployment.
 
 ## Phase 1 — Minimal deterministic core
-- [ ] Typed request/response contracts.
-- [ ] Deterministic orchestrator and honest unavailable-provider state.
-- [ ] Explicit capability registry and permission checks.
-- [ ] Structured logs without secrets or unnecessary personal data.
-- [ ] Unit tests for core behavior and error paths.
+- [x] Typed message creation and normalization contracts.
+- [x] Deterministic offline orchestrator and honest unavailable-provider state.
+- [x] Basic unit tests for message normalization, intent classification, and safe fallback behavior.
+- [ ] Add broader browser-level tests and accessibility checks.
 
 ## Phase 2 — Model providers
-- [ ] Define a provider protocol and fake provider for tests.
+- [x] Define a provider protocol and unavailable-provider implementation.
 - [ ] Research a viable inference route that can be managed entirely from iPhone and costs €0.
 - [ ] Add a secured Ollama adapter only if a compatible host becomes available.
 - [ ] Test connection failures, timeouts, malformed responses, and provider health reporting.
@@ -23,11 +22,12 @@
 - [ ] Keep deterministic/offline features usable when no model is connected.
 
 ## Phase 3 — Memory and mobile interface
-- [ ] User-controlled memory with inspect/export/delete controls.
-- [ ] Functional chat interface with clear provider status.
-- [ ] Safe local persistence and data migration tests.
-- [ ] Offline behavior and reconnection tests.
-- [ ] Accessibility and responsive checks on iPhone Safari.
+- [x] Responsive Spanish PWA interface and functional basic chat.
+- [x] Local conversation persistence with export and deletion controls.
+- [x] Local-only storage behavior; handle unavailable browser storage safely.
+- [x] Offline service-worker cache for the app shell and modules.
+- [ ] Browser-level validation on iPhone Safari, including install and offline restart.
+- [ ] Authentication and secure backend connection if a backend is introduced.
 
 ## Phase 4 — Skills and tools
 - [ ] Typed, allowlisted skills.
@@ -36,10 +36,12 @@
 - [ ] Tests for denied permissions and malformed tool inputs.
 
 ## Phase 5 — Supervised evolution
-- [ ] Evidence-based capability-gap reports.
-- [ ] Improvement proposals with expected benefit and risk.
+- [x] Local register for user-entered improvement proposals.
+- [x] Proposal status, risk field, export, and explicit no-execution policy.
+- [ ] Evidence-based automatic capability-gap reports.
+- [ ] AI-generated improvement proposals with expected benefit and risk.
 - [ ] Candidate patch generation in a separate branch.
-- [ ] Static validation and test reports.
+- [ ] Static validation and test reports for generated candidates.
 - [ ] Human approval before merge.
 - [ ] Rollback and version history.
 - [ ] Protected policy, secrets, permissions, and approval gates cannot be changed by generated patches.
