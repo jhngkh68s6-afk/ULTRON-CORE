@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="ULTRON V2 — asistente personal en desarrollo.">
+  <title>ULTRON CORE</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="ULTRON inicio">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span><strong>ULTRON</strong><small>CORE · V2</small></span>
+      </a>
+      <span class="version">MOBILE BUILD</span>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="eyebrow"><span class="pulse"></span> NÚCLEO EN CONSTRUCCIÓN</div>
+      <h1 id="welcome-title">Un sistema.<br><em>Muchas capacidades.</em></h1>
+      <p>Estamos preparando la base de ULTRON. Esta primera versión es transparente: todavía no hay ningún modelo de IA conectado.</p>
+    </section>
+
+    <section class="status-card" aria-labelledby="status-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">DIAGNÓSTICO</span><h2 id="status-title">Estado del sistema</h2></div>
+        <span class="status-pill"><span class="status-dot"></span> PREPARACIÓN</span>
+      </div>
+      <div class="status-row"><span>Interfaz móvil</span><strong class="ok">Disponible</strong></div>
+      <div class="status-row"><span>Conexión con modelo</span><strong class="pending">Sin configurar</strong></div>
+      <div class="status-row"><span>Memoria persistente</span><strong class="pending">Pendiente</strong></div>
+      <div class="status-row"><span>Automejora</span><strong class="locked">Bloqueada por diseño</strong></div>
+      <p class="card-note">No se ejecuta código generado ni se modifican archivos automáticamente.</p>
+    </section>
+
+    <section class="modules" aria-labelledby="modules-title">
+      <div class="section-heading"><div><span class="eyebrow">ARQUITECTURA</span><h2 id="modules-title">Módulos previstos</h2></div></div>
+      <article class="module"><span class="module-icon">01</span><div><h3>Núcleo de razonamiento</h3><p>Orquestación y decisiones.</p></div><span class="tag">PLANIFICADO</span></article>
+      <article class="module"><span class="module-icon">02</span><div><h3>Proveedores de IA</h3><p>Conexión intercambiable con modelos.</p></div><span class="tag">PLANIFICADO</span></article>
+      <article class="module"><span class="module-icon">03</span><div><h3>Memoria</h3><p>Datos revisables y bajo control del usuario.</p></div><span class="tag">PLANIFICADO</span></article>
+      <article class="module"><span class="module-icon">04</span><div><h3>Evolución supervisada</h3><p>Propuestas, pruebas y aprobación humana.</p></div><span class="tag">PLANIFICADO</span></article>
+    </section>
+
+    <footer><span>ULTRON V2</span><span id="connection-state">MODO INTERFAZ · SIN MOTOR</span></footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
