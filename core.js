@@ -2,14 +2,14 @@
 
 export function normalizeMessage(value) {
   if (typeof value !== "string") return "";
-  return value.trim().replace(/\\s+/g, " ").slice(0, 4000);
+  return value.trim().replace(/\s+/g, " ").slice(0, 4000);
 }
 
 export function classifyRequest(message) {
   const text = normalizeMessage(message).toLocaleLowerCase("es");
   if (!text) return "empty";
-  if (/\\b(hola|buenas|hey|buenos días|buenas tardes|buenas noches)\\b/.test(text)) return "greeting";
-  if (/\\b(ayuda|qué puedes hacer|que puedes hacer|funciones)\\b/.test(text)) return "help";
+  if (/\b(hola|buenas|hey|buenos días|buenas tardes|buenas noches)\b/.test(text)) return "greeting";
+  if (/\b(ayuda|qué puedes hacer|que puedes hacer|funciones)\b/.test(text)) return "help";
   return "unknown";
 }
 
