@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101522">
   <meta name="description" content="ULTRON V2 — asistente personal en desarrollo.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ULTRON">
   <title>ULTRON CORE</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
@@ -22,31 +24,47 @@
     <section class="hero" aria-labelledby="welcome-title">
       <div class="eyebrow"><span class="pulse"></span> NÚCLEO EN CONSTRUCCIÓN</div>
       <h1 id="welcome-title">Un sistema.<br><em>Muchas capacidades.</em></h1>
-      <p>Estamos preparando la base de ULTRON. Esta primera versión es transparente: todavía no hay ningún modelo de IA conectado.</p>
+      <p>La base funcional de ULTRON está disponible. El modo actual es local y limitado: todavía no hay un modelo de IA conectado.</p>
     </section>
 
     <section class="status-card" aria-labelledby="status-title">
       <div class="section-heading">
         <div><span class="eyebrow">DIAGNÓSTICO</span><h2 id="status-title">Estado del sistema</h2></div>
-        <span class="status-pill"><span class="status-dot"></span> PREPARACIÓN</span>
+        <span class="status-pill"><span class="status-dot"></span> MODO LOCAL</span>
       </div>
       <div class="status-row"><span>Interfaz móvil</span><strong class="ok">Disponible</strong></div>
-      <div class="status-row"><span>Conexión con modelo</span><strong class="pending">Sin configurar</strong></div>
-      <div class="status-row"><span>Memoria persistente</span><strong class="pending">Pendiente</strong></div>
-      <div class="status-row"><span>Automejora</span><strong class="locked">Bloqueada por diseño</strong></div>
-      <p class="card-note">No se ejecuta código generado ni se modifican archivos automáticamente.</p>
+      <div class="status-row"><span>Núcleo determinista</span><strong class="ok">Disponible</strong></div>
+      <div class="status-row"><span>Historial local</span><strong class="ok">Disponible</strong></div>
+      <div class="status-row"><span>Modelo de IA</span><strong class="pending">Sin conectar</strong></div>
+      <div class="status-row"><span>Automejora</span><strong class="locked">No habilitada</strong></div>
+      <p class="card-note">El historial se guarda en este navegador. No se envía a ningún servidor. Puedes exportarlo o borrarlo.</p>
+    </section>
+
+    <section class="chat-card" aria-labelledby="chat-title">
+      <div class="section-heading"><div><span class="eyebrow">INTERFAZ</span><h2 id="chat-title">Conversación</h2></div><span id="memory-state" class="tag">MEMORIA LOCAL</span></div>
+      <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message-input">Escribe un mensaje</label>
+        <textarea id="message-input" rows="2" maxlength="4000" placeholder="Escribe a ULTRON..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <div class="chat-actions">
+        <button id="export-button" class="secondary" type="button">Exportar historial</button>
+        <button id="clear-button" class="secondary danger" type="button">Borrar historial</button>
+      </div>
+      <p id="app-notice" class="notice" role="status">Modo básico: las respuestas no proceden de un modelo de IA.</p>
     </section>
 
     <section class="modules" aria-labelledby="modules-title">
       <div class="section-heading"><div><span class="eyebrow">ARQUITECTURA</span><h2 id="modules-title">Módulos previstos</h2></div></div>
-      <article class="module"><span class="module-icon">01</span><div><h3>Núcleo de razonamiento</h3><p>Orquestación y decisiones.</p></div><span class="tag">PLANIFICADO</span></article>
-      <article class="module"><span class="module-icon">02</span><div><h3>Proveedores de IA</h3><p>Conexión intercambiable con modelos.</p></div><span class="tag">PLANIFICADO</span></article>
-      <article class="module"><span class="module-icon">03</span><div><h3>Memoria</h3><p>Datos revisables y bajo control del usuario.</p></div><span class="tag">PLANIFICADO</span></article>
-      <article class="module"><span class="module-icon">04</span><div><h3>Evolución supervisada</h3><p>Propuestas, pruebas y aprobación humana.</p></div><span class="tag">PLANIFICADO</span></article>
+      <article class="module"><span class="module-icon">01</span><div><h3>Núcleo de razonamiento</h3><p>Orquestación determinista implementada; razonamiento avanzado pendiente.</p></div><span class="tag">PARCIAL</span></article>
+      <article class="module"><span class="module-icon">02</span><div><h3>Proveedores de IA</h3><p>Contrato modular creado; proveedor real pendiente.</p></div><span class="tag">PARCIAL</span></article>
+      <article class="module"><span class="module-icon">03</span><div><h3>Memoria</h3><p>Historial local con exportación y borrado.</p></div><span class="tag">BÁSICA</span></article>
+      <article class="module"><span class="module-icon">04</span><div><h3>Evolución supervisada</h3><p>Política documentada; motor de propuestas pendiente.</p></div><span class="tag">PENDIENTE</span></article>
     </section>
 
-    <footer><span>ULTRON V2</span><span id="connection-state">MODO INTERFAZ · SIN MOTOR</span></footer>
+    <footer><span>ULTRON V2</span><span id="connection-state">MODO LOCAL · SIN MOTOR IA</span></footer>
   </main>
-  <script src="./app.js" defer></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
