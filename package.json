@@ -1,0 +1,12 @@
+{
+  "name": "ultron-core-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-first, supervised personal assistant foundation",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check app.js && node --check core.js && node --check memory.js && node --check providers.js"
+  },
+  "engines": { "node": ">=20" }
+}
