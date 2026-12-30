@@ -1,6 +1,11 @@
 "use strict";
 
 const STORAGE_KEY = "ultron.v2.conversation";
+
+function resolveStorage(storage) {
+  if (storage) return storage;
+  try { return globalThis.localStorage; } catch { return null; }
+}
 const MAX_MESSAGES = 200;
 
 export function loadConversation(storage = globalThis.localStorage) {
