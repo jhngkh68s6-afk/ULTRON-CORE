@@ -31,3 +31,9 @@ test("borra el historial y exporta un formato identificado", () => {
   assert.deepEqual(loadConversation(storage), []);
   assert.equal(JSON.parse(exportConversation([])).format, "ultron-conversation-v1");
 });
+
+test("maneja almacenamiento no disponible sin romper la app", () => {
+  assert.deepEqual(loadConversation(undefined), []);
+  assert.equal(saveConversation([], undefined), false);
+  assert.equal(clearConversation(undefined), false);
+});
