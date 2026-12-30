@@ -4,15 +4,24 @@ Updated: 2026-12-30
 
 ## Implemented in the repository
 
-- Mobile-first static PWA interface.
+- Mobile-first Spanish PWA interface.
 - Deterministic local chat behavior with honest no-model messaging.
 - Local conversation persistence, export, and deletion.
-- Local supervised-proposal register with export.
+- Local supervised-proposal register with export and explicit no-execution policy.
 - Provider interface and unavailable-provider implementation.
 - Offline cache for the application shell and JavaScript modules.
-- Node.js syntax checks and unit tests in GitHub Actions.
+- GitHub Actions syntax checks and Node.js unit tests.
+- PWA preview artifact workflow (deployment to a public Pages URL is not enabled by the connected GitHub integration).
 
-## Not implemented
+## Verified
+
+- CI run for commit `50911d1bec2f552fc329d2837e74e6cc49b6c692`: syntax checks passed and **10/10 tests passed**.
+- CI run for commit `978dc4cdcbcb542fa707fb8206b4184b0ccd471a`: syntax checks and the initial 7 tests passed.
+- The earlier failing run exposed two over-escaped regular expressions; they were corrected and the later CI run passed.
+- Proposal tests cover required fields, pending status, no execution, protected areas, storage, and export.
+- Memory tests cover valid filtering, corrupted JSON recovery, deletion, and export.
+
+## Not implemented or not verified
 
 - Real LLM inference or model connection.
 - Hosted backend, authentication, or remote synchronization.
@@ -20,16 +29,13 @@ Updated: 2026-12-30
 - Automatic capability-gap discovery or AI-generated code patches.
 - Isolated execution of candidate code.
 - Automatic merge or deployment after approval.
-- Verified public GitHub Pages URL.
+- iPhone Safari hands-on validation, PWA installation, and offline restart.
 - Independent external AI audits.
+- Public GitHub Pages deployment.
 
-## Verification
+## Hosting limitation
 
-The CI run for commit `978dc4cdcbcb542fa707fb8206b4184b0ccd471a` completed successfully: syntax check and 7 tests passed. Later proposal-registry changes have their own CI runs; use the Actions page to verify the newest head commit before treating them as passed.
-
-An earlier CI run failed because two regular expressions were over-escaped. The issue was corrected in `core.js`; the subsequent run for the corrected core passed. This failure is intentionally retained in Actions history.
-
-The first Pages deployment attempt failed because the repository had no Pages site enabled. The workflow was updated to request enablement where permissions allow. The deployment remains unverified until a successful run provides a page URL.
+The GitHub Pages workflow was attempted. GitHub returned `Resource not accessible by integration` while trying to create the Pages site, so the connected GitHub integration cannot enable Pages for this repository. The workflow was changed to build a downloadable PWA preview artifact instead of repeatedly attempting an unauthorized deployment. Public hosting must remain unclaimed until repository Pages settings are enabled by an authorized repository owner and a successful deployment is verified.
 
 ## Release gate
 
