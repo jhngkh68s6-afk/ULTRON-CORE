@@ -1,6 +1,11 @@
 "use strict";
 
 const KEY = "ultron.v2.evolution-proposals";
+
+function resolveStorage(storage) {
+  if (storage) return storage;
+  try { return globalThis.localStorage; } catch { return null; }
+}
 const MAX_PROPOSALS = 100;
 const PROTECTED = ["safety-policy", "authentication", "secret-handling", "approval-gates", "sandbox-boundaries"];
 
