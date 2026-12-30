@@ -154,6 +154,7 @@ if (!validateProvider(provider) || await provider.isAvailable()) {
 }
 
 renderAll();
+renderProposals();
 
 if ("serviceWorker" in navigator && window.location.protocol === "https:") {
   window.addEventListener("load", () => {
