@@ -1,9 +1,9 @@
 "use strict";
 
-const CACHE_NAME = "ultron-v2-shell-2";
+const CACHE_NAME = "ultron-v2-shell-3";
 const APP_FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./core.js",
-  "./memory.js", "./providers.js", "./manifest.webmanifest"
+  "./memory.js", "./providers.js", "./evolution.js", "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", event => {
