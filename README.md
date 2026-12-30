@@ -1,40 +1,29 @@
-# ULTRON-CORE
+# ULTRON — Rebuild V2
 
-**Hybrid Independent AI assistant with an autonomous evolution engine.**
+ULTRON is a personal AI assistant project with a local-first, hybrid architecture and a supervised self-improvement system.
 
-ULTRON is a long-term personal AI assistant project. Its central engineering goal is a measurable, testable self-improvement and self-programming workflow: inspect capabilities, identify gaps, propose code changes, generate candidates, run tests, report results, and request human approval before integration.
+> This branch is the clean V2 foundation. The earlier prototype remains preserved on `main` as Experiment 001 and is not the implementation base for V2.
 
-## Current status
+## Non-negotiable constraints
 
-This repository is newly initialized. The documents in COLLABORATION define the project direction. The application, NVIDIA integration, and real code-generation runner are **not implemented merely by creating these documents**. All implementation claims must be backed by code and test results.
+- Total user budget: **€0**. No subscriptions, paid APIs, trials that can later charge, or hidden usage fees.
+- Must have an offline-capable mode; online services are optional and must be explicitly confirmed as free before use.
+- Primary client: responsive Spanish-language web app/PWA usable from an iPhone 13.
+- Development host: Windows laptop, Intel Core i3-7020U, 8 GB RAM. Avoid requiring large local models.
+- Self-programming is supervised: propose → isolate → validate → explain → ask approval → integrate.
+- Never silently alter safety rules, credentials, permissions, or approval gates.
+- Never execute generated code in the production process.
+- Report only features that have actually been implemented and tested.
 
-## Core priorities
+## V2 direction
 
-1. Build a working assistant core with a modular model-provider interface.
-2. Integrate NVIDIA Nemotron through server-side configuration.
-3. Build a transparent evolution loop: observe → diagnose → propose → implement candidate → test → review → approve → integrate.
-4. Keep persistent, inspectable memory and evolution history.
-5. Make the interface usable from an iPhone browser.
-6. Prefer free/open components; never promise unlimited free hosted inference.
+Start with a small, reliable Python core and provider interface. Keep the model runtime replaceable. Prefer local inference (for example, a small Ollama-compatible model if the laptop can handle it); do not make a local large model a hard requirement. Any hosted inference provider is optional, quota-limited unless proven otherwise, and disabled by default.
 
-## Non-negotiable engineering rules
+## Development
 
-- Never commit API keys, tokens, passwords, personal data, or .env files.
-- Keep secrets in environment variables / GitHub Secrets.
-- Never execute generated code directly in production.
-- Generated changes cannot silently modify safeguards, permissions, secret handling, or approval requirements.
-- Keep candidate changes isolated, versioned, reviewable, and reversible.
-- A failed test blocks promotion.
-- Human approval is required before merge or deployment.
-- Document what is implemented, simulated, and unavailable.
+See:
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Safety and evolution policy](docs/SAFETY.md)
 
-## Start here
-
-- COLLABORATION/STATUS.md — verified project status
-- COLLABORATION/README.md — working agreement
-- COLLABORATION/CLAUDE_BRIEF.md — Claude onboarding and first task
-- COLLABORATION/DECISIONS.md — architecture decisions
-
-## Collaboration
-
-ChatGPT coordinates architecture and integration in this conversation. Claude can inspect this repository, propose or implement changes on a branch, and open pull requests. They do not communicate directly; GitHub issues, branches, commits, and pull requests are the shared record. The repository owner reviews and approves changes.
+No implementation is claimed by these documents alone.
