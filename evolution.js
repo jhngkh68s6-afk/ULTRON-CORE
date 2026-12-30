@@ -26,8 +26,10 @@ export function createProposal(input, now = Date.now()) {
   };
 }
 
-export function loadProposals(storage = globalThis.localStorage) {
+export function loadProposals(storage) {
   try {
+    storage = resolveStorage(storage);
+    if (!storage) return [];
     const raw = storage.getItem(KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
@@ -41,8 +43,10 @@ export function loadProposals(storage = globalThis.localStorage) {
   }
 }
 
-export function saveProposals(proposals, storage = globalThis.localStorage) {
+export function saveProposals(proposals, storage) {
   if (!Array.isArray(proposals)) throw new TypeError("Las propuestas deben ser una lista.");
+  storage = resolveStorage(storage);
+  if (!storage) return false;
   const safe = proposals.filter(item => item && item.status === "pending-review" &&
     item.executionAllowed === false && typeof item.title === "string" &&
     typeof item.description === "string").slice(-MAX_PROPOSALS);
