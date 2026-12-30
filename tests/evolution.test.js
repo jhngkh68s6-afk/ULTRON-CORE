@@ -26,3 +26,8 @@ test("guarda, carga y exporta propuestas seguras", () => {
   assert.deepEqual(loadProposals(storage), [proposal]);
   assert.equal(JSON.parse(exportProposals([proposal])).format, "ultron-proposals-v1");
 });
+
+test("maneja almacenamiento no disponible", () => {
+  assert.deepEqual(loadProposals(undefined), []);
+  assert.equal(saveProposals([], undefined), false);
+});
