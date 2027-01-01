@@ -23,7 +23,7 @@ export class LocalOllamaProvider {
     if (!safeMessages.length) throw new Error("No hay mensajes válidos para enviar.");
     let response;
     try {
-      response = await this.fetchImpl((this.baseUrl.endsWith("/v1") ? this.baseUrl.slice(0, -3) : this.baseUrl) + "/api/chat", {
+      response = await this.fetchImpl(this.baseUrl + "/chat/completions", {
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer " + this.apiKey},
         body:JSON.stringify({model:this.model,messages:safeMessages,stream:false}), signal
@@ -34,12 +34,12 @@ export class LocalOllamaProvider {
     }
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      response = await this.fetchImpl((this.baseUrl.endsWith("/v1") ? this.baseUrl.slice(0, -3) : this.baseUrl) + "/api/chat", {
+      const message = response.status === 401 || response.status === 403 ? "OnDevice rechazó la clave local. Vuelve a copiarla desde la app." : response.status === 404 ? "No se encontró /v1/chat/completions. Comprueba el modo Ollama/OpenAI compatible de OnDevice." : "OnDevice respondió con HTTP " + response.status + ".";
       throw new Error(detail ? message + " Detalle: " + detail.slice(0,180) : message);
     }
     const data = await response.json();
-    const content = data && data.message && data.message.content;
-    if (typeof content !== "string" || !content.trim()) throw new Error("El servidor no devolvió texto en message.content.");
+    const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (typeof content !== "string" || !content.trim()) throw new Error("El servidor no devolvió texto en choices[0].message.content.");
     return content.trim().slice(0,12000);
   }
 }
