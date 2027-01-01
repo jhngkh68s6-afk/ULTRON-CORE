@@ -1,88 +1,9 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101522">
-  <meta name="description" content="ULTRON V2 — asistente personal en desarrollo.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="ULTRON">
-  <title>ULTRON CORE</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="ULTRON inicio">
-        <span class="brand-mark" aria-hidden="true">U</span>
-        <span><strong>ULTRON</strong><small>CORE · V2</small></span>
-      </a>
-      <span class="version">MOBILE BUILD</span>
-    </header>
-
-    <section class="hero" aria-labelledby="welcome-title">
-      <div class="eyebrow"><span class="pulse"></span> NÚCLEO EN CONSTRUCCIÓN</div>
-      <h1 id="welcome-title">Un sistema.<br><em>Muchas capacidades.</em></h1>
-      <p>La base funcional de ULTRON está disponible. El modo actual es local y limitado: todavía no hay un modelo de IA conectado.</p>
-    </section>
-
-    <section class="status-card" aria-labelledby="status-title">
-      <div class="section-heading">
-        <div><span class="eyebrow">DIAGNÓSTICO</span><h2 id="status-title">Estado del sistema</h2></div>
-        <span class="status-pill"><span class="status-dot"></span> MODO LOCAL</span>
-      </div>
-      <div class="status-row"><span>Interfaz móvil</span><strong class="ok">Disponible</strong></div>
-      <div class="status-row"><span>Núcleo determinista</span><strong class="ok">Disponible</strong></div>
-      <div class="status-row"><span>Historial local</span><strong class="ok">Disponible</strong></div>
-      <div class="status-row"><span>Modelo de IA</span><strong class="pending">Sin conectar</strong></div>
-      <div class="status-row"><span>Automejora</span><strong class="locked">No habilitada</strong></div>
-      <p class="card-note">El historial se guarda en este navegador. No se envía a ningún servidor. Puedes exportarlo o borrarlo.</p>
-    </section>
-
-    <section class="chat-card" aria-labelledby="chat-title">
-      <div class="section-heading"><div><span class="eyebrow">INTERFAZ</span><h2 id="chat-title">Conversación</h2></div><span id="memory-state" class="tag">MEMORIA LOCAL</span></div>
-      <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
-      <form id="chat-form" class="composer">
-        <label class="sr-only" for="message-input">Escribe un mensaje</label>
-        <textarea id="message-input" rows="2" maxlength="4000" placeholder="Escribe a ULTRON..." required></textarea>
-        <button type="submit">Enviar</button>
-      </form>
-      <div class="chat-actions">
-        <button id="export-button" class="secondary" type="button">Exportar historial</button>
-        <button id="clear-button" class="secondary danger" type="button">Borrar historial</button>
-      </div>
-      <p id="app-notice" class="notice" role="status">Modo básico: las respuestas no proceden de un modelo de IA.</p>
-    </section>
-
-    <section class="evolution-card" aria-labelledby="evolution-title">
-      <div class="section-heading"><div><span class="eyebrow">EVOLUCIÓN SUPERVISADA</span><h2 id="evolution-title">Registro de propuestas</h2></div><span class="tag">SIN EJECUCIÓN</span></div>
-      <p class="card-note">Puedes registrar ideas de mejora. ULTRON no genera ni aplica código en este modo; cada propuesta queda pendiente de revisión humana.</p>
-      <form id="proposal-form" class="proposal-form">
-        <label for="proposal-title">Título</label>
-        <input id="proposal-title" maxlength="120" placeholder="Ej. Mejorar la memoria" required>
-        <label for="proposal-description">Qué habría que cambiar</label>
-        <textarea id="proposal-description" maxlength="3000" rows="3" placeholder="Describe la mejora..." required></textarea>
-        <label for="proposal-benefit">Beneficio esperado (opcional)</label>
-        <input id="proposal-benefit" maxlength="500" placeholder="Ej. Facilitar la búsqueda">
-        <label for="proposal-risk">Riesgo estimado</label>
-        <select id="proposal-risk"><option value="low">Bajo</option><option value="medium" selected>Medio</option><option value="high">Alto</option></select>
-        <button type="submit">Guardar propuesta</button>
-      </form>
-      <div id="proposal-list" class="proposal-list" aria-live="polite"></div>
-      <button id="export-proposals" class="secondary" type="button">Exportar propuestas</button>
-    </section>
-
-    <section class="modules" aria-labelledby="modules-title">
-      <div class="section-heading"><div><span class="eyebrow">ARQUITECTURA</span><h2 id="modules-title">Módulos previstos</h2></div></div>
-      <article class="module"><span class="module-icon">01</span><div><h3>Núcleo de razonamiento</h3><p>Orquestación determinista implementada; razonamiento avanzado pendiente.</p></div><span class="tag">PARCIAL</span></article>
-      <article class="module"><span class="module-icon">02</span><div><h3>Proveedores de IA</h3><p>Contrato modular creado; proveedor real pendiente.</p></div><span class="tag">PARCIAL</span></article>
-      <article class="module"><span class="module-icon">03</span><div><h3>Memoria</h3><p>Historial local con exportación y borrado.</p></div><span class="tag">BÁSICA</span></article>
-      <article class="module"><span class="module-icon">04</span><div><h3>Evolución supervisada</h3><p>Política documentada; motor de propuestas pendiente.</p></div><span class="tag">PENDIENTE</span></article>
-    </section>
-
-    <footer><span>ULTRON V2</span><span id="connection-state">MODO LOCAL · SIN MOTOR IA</span></footer>
-  </main>
-  <script type="module" src="./app.js"></script>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101522"><meta name="description" content="ULTRON V2 — asistente personal con modelo local supervisado."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ULTRON"><title>ULTRON CORE</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css"></head>
+<body><main class="shell"><header class="topbar"><a class="brand" href="./" aria-label="ULTRON inicio"><span class="brand-mark" aria-hidden="true">U</span><span><strong>ULTRON</strong><small>CORE · V2</small></span></a><span class="version">MOBILE BUILD</span></header>
+<section class="hero"><div class="eyebrow"><span class="pulse"></span> NÚCLEO EN CONSTRUCCIÓN</div><h1>Un sistema.<br><em>Muchas capacidades.</em></h1><p>Asistente personal conectado a un modelo local cuando el servidor del dispositivo está disponible.</p></section>
+<section class="status-card"><div class="section-heading"><div><span class="eyebrow">DIAGNÓSTICO</span><h2>Estado del sistema</h2></div><span class="status-pill"><span class="status-dot"></span> MODO LOCAL</span></div><div class="status-row"><span>Interfaz móvil</span><strong class="ok">Disponible</strong></div><div class="status-row"><span>Historial local</span><strong class="ok">Disponible</strong></div><div class="status-row"><span>Modelo de IA</span><strong id="model-state" class="pending">Pendiente de conexión</strong></div><div class="status-row"><span>Automejora</span><strong class="locked">No habilitada</strong></div><p class="card-note">El historial permanece en este navegador. La clave API local solo se conserva en memoria durante esta sesión.</p></section>
+<section class="chat-card provider-card"><div class="section-heading"><div><span class="eyebrow">MOTOR DE IA</span><h2>Conexión local · Ollama</h2></div><span class="tag">ONDEVICE</span></div><form id="provider-form" class="provider-form"><label for="provider-url">URL base del servidor</label><input id="provider-url" type="url" inputmode="url" autocomplete="url" placeholder="https://192.168.x.x:11434" required><label for="provider-model">Identificador del modelo</label><input id="provider-model" type="text" autocomplete="off" value="qwen2.5-coder-1.5b" required><label for="provider-key">Clave API local de OnDevice</label><input id="provider-key" type="password" autocomplete="off" placeholder="Pega aquí tu clave local" required><p class="card-note">La clave no se guarda en el navegador ni en el repositorio. Se borra al recargar o cerrar esta página. No la compartas.</p><button type="submit">Conectar</button></form><div class="chat-actions"><button id="test-provider" class="secondary" type="button">Probar conexión</button><button id="disconnect-provider" class="secondary danger" type="button">Borrar clave / desconectar</button></div><p class="card-note">Safari debe confiar en el certificado HTTPS y permitir CORS. La PWA no puede fijar el pin TLS por sí misma. No actives HTTP sin cifrar para solucionar errores.</p></section>
+<section class="chat-card"><div class="section-heading"><div><span class="eyebrow">INTERFAZ</span><h2>Conversación</h2></div><span class="tag">MEMORIA LOCAL</span></div><div id="messages" class="messages" role="log" aria-live="polite"></div><form id="chat-form" class="composer"><label class="sr-only" for="message-input">Escribe un mensaje</label><textarea id="message-input" rows="2" maxlength="4000" placeholder="Escribe a ULTRON..." required></textarea><button type="submit">Enviar</button></form><div class="chat-actions"><button id="export-button" class="secondary" type="button">Exportar historial</button><button id="clear-button" class="secondary danger" type="button">Borrar historial</button></div><p id="app-notice" class="notice" role="status">Configura el servidor local para empezar.</p></section>
+<section class="evolution-card"><div class="section-heading"><div><span class="eyebrow">EVOLUCIÓN SUPERVISADA</span><h2>Registro de propuestas</h2></div><span class="tag">SIN EJECUCIÓN</span></div><p class="card-note">Las propuestas quedan pendientes de revisión humana. ULTRON no ejecuta código generado.</p><form id="proposal-form" class="proposal-form"><label for="proposal-title">Título</label><input id="proposal-title" maxlength="120" placeholder="Ej. Mejorar la memoria" required><label for="proposal-description">Qué habría que cambiar</label><textarea id="proposal-description" maxlength="3000" rows="3" placeholder="Describe la mejora..." required></textarea><label for="proposal-benefit">Beneficio esperado (opcional)</label><input id="proposal-benefit" maxlength="500"><label for="proposal-risk">Riesgo estimado</label><select id="proposal-risk"><option value="low">Bajo</option><option value="medium" selected>Medio</option><option value="high">Alto</option></select><button type="submit">Guardar propuesta</button></form><div id="proposal-list" class="proposal-list"></div><button id="export-proposals" class="secondary" type="button">Exportar propuestas</button></section>
+<section class="modules"><div class="section-heading"><div><span class="eyebrow">ARQUITECTURA</span><h2>Módulos previstos</h2></div></div><article class="module"><span class="module-icon">01</span><div><h3>Núcleo de razonamiento</h3><p>Orquestación y proveedor local modular.</p></div><span class="tag">PARCIAL</span></article><article class="module"><span class="module-icon">02</span><div><h3>Proveedores de IA</h3><p>Adaptador compatible con endpoint de chat OpenAI.</p></div><span class="tag">BETA</span></article><article class="module"><span class="module-icon">03</span><div><h3>Memoria</h3><p>Historial local con exportación y borrado.</p></div><span class="tag">BÁSICA</span></article><article class="module"><span class="module-icon">04</span><div><h3>Evolución supervisada</h3><p>Registro de propuestas; ejecución bloqueada.</p></div><span class="tag">PENDIENTE</span></article></section><footer><span>ULTRON V2</span><span id="connection-state">SIN MOTOR IA</span></footer></main><script type="module" src="./app.js"></script></body></html>
