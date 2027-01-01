@@ -23,7 +23,7 @@ export class LocalOllamaProvider {
     if (!safeMessages.length) throw new Error("No hay mensajes válidos para enviar.");
     let response;
     try {
-      response = await this.fetchImpl(this.baseUrl.replace(/\\/v1$/i, "") + "/api/chat", {
+      response = await this.fetchImpl((this.baseUrl.endsWith("/v1") ? this.baseUrl.slice(0, -3) : this.baseUrl) + "/api/chat", {
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer " + this.apiKey},
         body:JSON.stringify({model:this.model,messages:safeMessages,stream:false}), signal
@@ -34,7 +34,7 @@ export class LocalOllamaProvider {
     }
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      const message = response.status === 401 || response.status === 403 ? "OnDevice rechazó la clave local. Vuelve a copiarla desde la app." : response.status === 404 ? "No se encontró /api/chat. Comprueba que OnDevice esté en modo Ollama." : "OnDevice respondió con HTTP " + response.status + ".";
+      response = await this.fetchImpl((this.baseUrl.endsWith("/v1") ? this.baseUrl.slice(0, -3) : this.baseUrl) + "/api/chat", {
       throw new Error(detail ? message + " Detalle: " + detail.slice(0,180) : message);
     }
     const data = await response.json();
