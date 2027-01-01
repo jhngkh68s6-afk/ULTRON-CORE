@@ -49,10 +49,3 @@ footer{display:flex;justify-content:space-between;gap:10px;padding:24px 3px 0;co
 .proposal-item p{font-size:11px;line-height:1.5;color:#c5d1e2;white-space:pre-wrap;overflow-wrap:anywhere}
 .proposal-item small{font-size:9px;color:var(--muted)}
 @media(min-width:600px){.evolution-card{padding:24px}}
-
-.provider-form{display:grid;gap:8px;margin:12px 0}
-.provider-form label{font-size:10px;color:#b8c4d6;font-weight:700;margin-top:5px}
-.provider-form input{width:100%;min-width:0;border:1px solid #34445b;border-radius:10px;background:#0d1420;color:var(--text);padding:11px;font-size:12px;min-height:42px}
-.provider-form button{margin-top:5px;min-height:42px}
-.provider-card .card-note{overflow-wrap:anywhere}
-button:disabled{opacity:.55;cursor:wait}

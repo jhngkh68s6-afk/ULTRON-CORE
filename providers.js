@@ -38,7 +38,7 @@ export class LocalOllamaProvider {
       throw new Error(detail ? message + " Detalle: " + detail.slice(0,180) : message);
     }
     const data = await response.json();
-    const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    const content = data && data.message && data.message.content;
     if (typeof content !== "string" || !content.trim()) throw new Error("El servidor no devolvió texto en message.content.");
     return content.trim().slice(0,12000);
   }

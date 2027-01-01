@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "ultron-v2-shell-4";
+const CACHE_NAME = "ultron-v2-shell-3";
 const APP_FILES = [
   "./", "./index.html", "./styles.css", "./app.js", "./core.js",
   "./memory.js", "./providers.js", "./evolution.js", "./manifest.webmanifest"
